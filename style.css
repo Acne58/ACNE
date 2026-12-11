@@ -2614,6 +2614,7 @@ textarea.form-control {
   margin-bottom: 50px;
   padding-bottom: 15px;
   border-bottom: 1px solid #393c3d;
+  clear: both;
 }
 .acne-rubrique::before {
   content: "\f1ea";
@@ -2762,6 +2763,17 @@ textarea.form-control {
 
 .evenement {
   grid-template-columns: 50% auto 1fr;
+}
+
+.acne-reseaux {
+  margin: 30px 0;
+}
+@media (min-width: 768px) {
+  .acne-reseaux {
+    float: right;
+    width: 25%;
+    margin: 0 0 30px 30px;
+  }
 }
 
 .annonce {

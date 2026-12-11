@@ -22,146 +22,67 @@
 	<!-- En-tête et menu du site : voir js/entete.js (ne pas modifier ici) -->
 	<script src="js/entete.js"></script>
 
-	<!-- ##### Post Details Area Start ##### -->
-	<section class="post-details-area section-padding-80">
-		<div class="container">
-			<div class="row">
-				<div class="col-12">
-					<div class="post-details-thumb">
-						<img src="img/core-img/bandeauhaut.jpg" alt="">
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-	<!-- ##### Post Details Area End ##### -->
+	<div class="container acne-bandeau"><img src="img/core-img/bandeauhaut.jpg" alt=""></div>
 
-	<!-- ##### Hero Area Start ##### -->
-	<section class="hero--area">
-		<div class="container">
-			<div class="row no-gutters">
-				<!-- Post Details Content Area -->
-				<div class="col-12 col-md-8 col-lg-9 col-xl-9">
-					<div class="post-details-content">
-						<!-- Blog Content -->
-						<div class="blog-content">
-							<!-- Post Content -->
-							<div class="post-content mt-0">
-								<a href="#" class="post-title mb-2">BIENVENUE !</a>
-							</div>
-							<p>L'ACNE est une association dont le but est de promouvoir le cinéma dit "Art et Essai" ou cinéma d'auteur.</p>
-							<p>Ses programmes, en version originale uniquement sont projetés principalement dans le cinéma de Nevers :</p>
-							<p>Le CinéMazarin (120, rue de Charleville, à deux pas de la gare SNCF) et aussi à La Maison et à la médiathèque Jean Jaurès.</p>
-						</div>
-					</div>
-				</div>
+<!-- ==============================================================================
+     DÉBUT DU CONTENU DE LA PAGE D'ACCUEIL
+     - Le texte de bienvenue est juste en dessous.
+     - Les actualités sont plus bas, sous la ligne ▼▼▼ (les plus récentes en haut).
+       Deux sortes de blocs, à copier depuis le dossier modeles/ :
+         modeles/annonce.html     : un texte encadré, avec ou sans bouton
+         modeles/evenement.html   : un évènement avec bande-annonce YouTube
+       Pensez à retirer les actualités passées.
+     ============================================================================== -->
+<main class="container acne-page">
 
-				<!-- Sidebar Widget -->
-				<div class="col-12 col-md-4 col-lg-3 col-xl-3">
-					<div class="sidebar-area">
-						<!-- ***** Single Widget ***** -->
-						<div class="single-widget share-post-widget mb-50">
-							<p>Retrouvez nous ici aussi !</p>
-							<a href="https://www.facebook.com/acneasso/" target="_blank" class="facebook"><i class="fa fa-facebook" aria-hidden="true"></i> Facebook</a>
-							<a href="http://twitter.com/ACNEnevers" target="_blank" class="twitter"><i class="fa fa-twitter" aria-hidden="true"></i> Twitter</a>
-							<a href="https://www.instagram.com/acnenevers/" target="_blank" class="instagram"><i class="fa fa-instagram" aria-hidden="true"></i> Instagram</a>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-	<!-- ##### Hero Area End ##### -->
+<div class="share-post-widget acne-reseaux">
+	<p>Retrouvez nous ici aussi !</p>
+	<a href="https://www.facebook.com/acneasso/" target="_blank" class="facebook"><i class="fa fa-facebook"></i> Facebook</a>
+	<a href="http://twitter.com/ACNEnevers" target="_blank" class="twitter"><i class="fa fa-twitter"></i> Twitter</a>
+	<a href="https://www.instagram.com/acnenevers/" target="_blank" class="instagram"><i class="fa fa-instagram"></i> Instagram</a>
+</div>
 
-	<!-- ##### Archive List Posts Area Start ##### -->
-	<div class="vizew-archive-list-posts-area mb-80">
-		<div class="container">
-			<div class="row">
-				<div class="col-12 col-lg-9">
-					<!-- Archive Catagory & View Options -->
-					<div class="archive-catagory-view mb-50 d-flex align-items-center justify-content-between">
-						<!-- Catagory -->
-						<div class="archive-catagory">
-							<h4><i class="fa fa-newspaper-o" aria-hidden="true"></i> Actualités </h4>
-						</div>
-					</div>
+<h1 class="acne-titre">BIENVENUE !</h1>
+<p>L'ACNE est une association dont le but est de promouvoir le cinéma dit "Art et Essai" ou cinéma d'auteur.</p>
+<p>Ses programmes, en version originale uniquement sont projetés principalement dans le cinéma de Nevers :</p>
+<p>Le CinéMazarin (120, rue de Charleville, à deux pas de la gare SNCF) et aussi à La Maison et à la médiathèque Jean Jaurès.</p>
 
-					<!-- ***** Single Widget ***** -->
-					<div class="single-widget share-post-widget news-widget mb-50">
-						<p>Retrouvez la première programmation en version téléchargeable</p>
-						<a href="programmes/ACNE_1e_programme_2026_2027.pdf" target="_blank">Cliquer ici</a>
-					</div>
+<h2 class="acne-rubrique">Actualités</h2>
 
-					<!-- ***** Single Widget ***** -->
-					<div class="single-widget share-post-widget news-widget mb-50">
-						<p>La rentrée des cinéphages se fera le mardi 8 septembre ! Au programme film surprise, soirée conviviale et adhésion</p>
-					</div>
+<!-- ▼▼▼▼▼▼▼▼▼▼ COLLEZ LES NOUVELLES ACTUALITÉS JUSTE EN DESSOUS (les plus récentes en haut) ▼▼▼▼▼▼▼▼▼▼ -->
 
-					<!-- Single Post Area -->
-					<div class="single-post-area style-2">
-						<div class="row align-items-center">
-							<div class="col-12">
-								<h4>Évènement</h4>
-							</div>
-						</div>
-						<div class="row align-items-center">
-							<div class="col-12 col-md-6">
-								<!-- Post Thumbnail -->
-								<div class="post-thumbnail embed-responsive embed-responsive-16by9">
-									<iframe class="embed-responsive-item" src="https://www.youtube.com/embed/SeSMs-jmaqQ" title="Bande annonce « BAIT »" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-								</div>
-							</div>
-							<div class="col-12 col-md-6">
-								<!-- Post Content -->
-								<div class="post-content mt-0">
-									<a class="post-cata cata-sm cata-danger text-white">Évènement</a>
-									<a class="post-title mb-2">« BAIT »</a>
-									<div class="post-meta d-flex align-items-center flex-wrap mb-2">
-										<a class="post-author">Mark Jenkin</a>
-										<i class="fa fa-circle" aria-hidden="true"></i>
-										<a class="post-date">Jeudi 24 septembre 20h</a>
-									</div>
-									<p class="mb-2">Débat en présence de Bernard Cerf, cinéaste de l’ACID</p>
-								</div>
-							</div>
-						</div>
-					</div>
+<div class="annonce">
+	<p>Retrouvez la première programmation en version téléchargeable</p>
+	<a href="programmes/ACNE_1e_programme_2026_2027.pdf" target="_blank">Cliquer ici</a>
+</div>
 
-					<!-- Single Post Area -->
-					<div class="single-post-area style-2">
-						<div class="row align-items-center">
-							<div class="col-12">
-								<h4>Évènement</h4>
-							</div>
-						</div>
-						<div class="row align-items-center">
-							<div class="col-12 col-md-6">
-								<!-- Post Thumbnail -->
-								<div class="post-thumbnail embed-responsive embed-responsive-16by9">
-									<iframe class="embed-responsive-item" src="https://www.youtube.com/embed/JNwUCV5BW2k" title="Bande annonce « HIROSHIMA MON AMOUR »" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-								</div>
-							</div>
-							<div class="col-12 col-md-6">
-								<!-- Post Content -->
-								<div class="post-content mt-0">
-									<a class="post-cata cata-sm cata-danger text-white">Évènement</a>
-									<a class="post-title mb-2">« HIROSHIMA MON AMOUR »</a>
-									<div class="post-meta d-flex align-items-center flex-wrap mb-2">
-										<a class="post-author">Alain Resnais</a>
-										<i class="fa fa-circle" aria-hidden="true"></i>
-										<a class="post-date">Lundi 12 octobre 19h - La Maison - Petite salle</a>
-									</div>
-									<p class="mb-2">Ciné-philo : un film, un débat animé par Daniel Ramirez</p>
-								</div>
-							</div>
-						</div>
-					</div>
+<div class="annonce">
+	<p>La rentrée des cinéphages se fera le mardi 8 septembre ! Au programme film surprise, soirée conviviale et adhésion</p>
+</div>
 
-				</div>
-			</div>
-		</div>
-	</div>
-	<!-- ##### Archive List Posts Area End ##### -->
+<article class="evenement">
+	<iframe src="https://www.youtube.com/embed/SeSMs-jmaqQ" allowfullscreen loading="lazy"></iframe>
+	<p class="categorie">Évènement</p>
+	<h3>« BAIT »</h3>
+	<p class="realisateur">Mark Jenkin</p>
+	<p class="horaires">Jeudi 24 septembre 20h</p>
+	<p>Débat en présence de Bernard Cerf, cinéaste de l’ACID</p>
+</article>
+
+<article class="evenement">
+	<iframe src="https://www.youtube.com/embed/JNwUCV5BW2k" allowfullscreen loading="lazy"></iframe>
+	<p class="categorie">Évènement</p>
+	<h3>« HIROSHIMA MON AMOUR »</h3>
+	<p class="realisateur">Alain Resnais</p>
+	<p class="horaires">Lundi 12 octobre 19h - La Maison - Petite salle</p>
+	<p>Ciné-philo : un film, un débat animé par Daniel Ramirez</p>
+</article>
+
+</main>
+<!-- ==============================================================================
+     FIN DU CONTENU DE LA PAGE — ne rien modifier en dessous
+     ============================================================================== -->
+
 
 	<!-- Pied de page du site : voir js/pied-de-page.js (ne pas modifier ici) -->
 	<script src="js/pied-de-page.js"></script>

@@ -1,0 +1,250 @@
+// *******************
+//   Blocs simplifiés (2026)
+//   Le HTML des pages reste court et plat : c'est ce fichier qui fait la mise
+//   en page. Voir le dossier modeles/ pour les blocs à copier-coller.
+// *******************
+
+$acne-meta: $secondary;
+$acne-badge: $primary;
+
+// ----- Bandeau en haut des pages
+.acne-bandeau {
+  padding-top: 80px;
+  padding-bottom: 80px;
+
+  img {
+    width: 100%;
+  }
+}
+
+// ----- Zone de contenu de chaque page
+.acne-page {
+  margin-bottom: 80px;
+
+  @media (min-width: 992px) {
+    > * {
+      max-width: 83.3333%;
+    }
+  }
+
+  // Texte d'introduction
+  > p {
+    margin-bottom: 8px;
+  }
+}
+
+// Titre de la page (ex. « 1e programmation 2026 - 2027 »)
+.acne-titre {
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 36px;
+  color: $white;
+  margin-bottom: 8px;
+}
+
+// Titre de rubrique avec icône (ex. « Programme », « Actualités »)
+.acne-rubrique {
+  font-size: 24px;
+  font-weight: 400;
+  color: $white;
+  margin-top: 50px;
+  margin-bottom: 50px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid $border;
+
+  &::before {
+    content: "\f1ea"; // journal
+    font-family: "FontAwesome";
+    color: $hover;
+    margin-right: 8px;
+  }
+}
+
+// ----- Une semaine de séances
+.seance {
+  padding-bottom: 30px;
+  margin-bottom: 30px;
+  border-bottom: 1px solid $border;
+
+  > h2 {
+    font-size: 24px;
+    font-weight: 500;
+    color: $white;
+    margin-bottom: 15px;
+  }
+}
+
+// ----- Un film, un court métrage ou un évènement
+.film,
+.court,
+.evenement {
+  display: flow-root; // contient l'affiche flottante
+
+  & + & {
+    margin-top: 30px;
+  }
+
+  > img {
+    float: left;
+    width: 23.3%;
+    margin-right: 10%;
+  }
+
+  > iframe {
+    float: left;
+    width: calc(50% - 15px);
+    aspect-ratio: 16 / 9;
+    height: auto;
+    border: 0;
+    margin-right: 30px;
+  }
+
+  // Étiquette rouge (Long métrage, Court métrage, Évènement…)
+  > .categorie {
+    display: inline-block;
+    padding: 8px 15px 6px;
+    margin-bottom: 15px;
+    border-radius: 2px;
+    background-color: $acne-badge;
+    color: $white;
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  > h3 {
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 27px;
+    color: $white;
+    margin-bottom: 8px;
+  }
+
+  // Réalisateur·rice et horaires, sur la même ligne
+  > .realisateur,
+  > .horaires {
+    display: inline-block;
+    font-weight: 500;
+    color: $acne-meta;
+    line-height: 21px;
+    margin-bottom: 8px;
+  }
+
+  > .realisateur + .horaires::before {
+    content: "\f111"; // point
+    font-family: "FontAwesome";
+    font-size: 6px;
+    vertical-align: middle;
+    color: $text;
+    margin: 0 20px 0 10px;
+  }
+
+  > p {
+    margin-bottom: 8px;
+  }
+
+  @media (max-width: 767px) {
+    > img {
+      float: none;
+      display: block;
+      width: 70%;
+      margin: 0 0 15px;
+    }
+
+    > iframe {
+      float: none;
+      display: block;
+      width: 100%;
+      margin: 0 0 15px;
+    }
+  }
+}
+
+// ----- Annonce encadrée avec bouton rouge (page d'accueil)
+.annonce {
+  @extend .share-post-widget;
+  @extend .news-widget;
+  margin-bottom: 50px;
+}
+
+// ----- Accordéon : <details> (fermé) ou <details open> (ouvert)
+details.programmation {
+  background-color: #2f3434;
+  border: 1px solid $border;
+  margin-bottom: 15px;
+
+  > summary {
+    padding: 12px 22px;
+    font-size: 18px;
+    font-weight: 500;
+    color: $white;
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::before {
+      content: "\f105"; // flèche
+      font-family: "FontAwesome";
+      display: inline-block;
+      width: 18px;
+      transition: transform 200ms;
+    }
+
+    &:hover {
+      color: $primary;
+    }
+  }
+
+  &[open] > summary::before {
+    transform: rotate(90deg);
+  }
+
+  > :not(summary) {
+    margin-left: 25px;
+    margin-right: 25px;
+  }
+
+  > :last-child {
+    margin-bottom: 40px;
+  }
+
+  > .seance:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+}
+
+// ----- Galerie photo : une image par ligne dans le HTML
+.galerie {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  padding-top: 10px;
+
+  @media (max-width: 767px) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  img,
+  a {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+  }
+
+  img {
+    object-fit: cover;
+    cursor: zoom-in;
+    transition: opacity 200ms;
+
+    &:hover {
+      opacity: 0.8;
+    }
+  }
+}

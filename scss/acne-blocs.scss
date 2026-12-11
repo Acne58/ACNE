@@ -78,25 +78,35 @@ $acne-badge: $primary;
 .film,
 .court,
 .evenement {
-  display: flow-root; // contient l'affiche flottante
+  // Grille : image à gauche (sur toute la hauteur), texte à droite.
+  // La 3e colonne permet d'afficher les horaires à côté du réalisateur.
+  // La dernière ligne (1fr) absorbe la hauteur de l'affiche.
+  display: grid;
+  grid-template-columns: 33.333% auto 1fr;
+  grid-template-rows: repeat(12, auto) 1fr;
+  align-items: start;
 
   & + & {
     margin-top: 30px;
   }
 
-  > img {
-    float: left;
-    width: 23.3%;
-    margin-right: 10%;
+  > * {
+    grid-column: 2 / -1;
+    justify-self: start;
+  }
+
+  > img,
+  > iframe {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    width: 70%;
   }
 
   > iframe {
-    float: left;
-    width: calc(50% - 15px);
+    width: calc(100% - 30px);
     aspect-ratio: 16 / 9;
     height: auto;
     border: 0;
-    margin-right: 30px;
   }
 
   // Étiquette rouge (Long métrage, Court métrage, Évènement…)
@@ -132,6 +142,14 @@ $acne-badge: $primary;
     margin-bottom: 8px;
   }
 
+  > .realisateur {
+    grid-column: 2;
+  }
+
+  > .realisateur + .horaires {
+    grid-column: 3;
+  }
+
   > .realisateur + .horaires::before {
     content: "\f111"; // point
     font-family: "FontAwesome";
@@ -145,21 +163,24 @@ $acne-badge: $primary;
     margin-bottom: 8px;
   }
 
+  // Téléphone : tout l'un sous l'autre
   @media (max-width: 767px) {
-    > img {
-      float: none;
+    display: block;
+
+    > img,
+    > iframe {
       display: block;
-      width: 70%;
       margin: 0 0 15px;
     }
 
     > iframe {
-      float: none;
-      display: block;
       width: 100%;
-      margin: 0 0 15px;
     }
   }
+}
+
+.evenement {
+  grid-template-columns: 50% auto 1fr;
 }
 
 // ----- Annonce encadrée avec bouton rouge (page d'accueil)

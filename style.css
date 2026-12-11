@@ -2637,7 +2637,10 @@ textarea.form-control {
 .film,
 .court,
 .evenement {
-  display: flow-root;
+  display: grid;
+  grid-template-columns: 33.333% auto 1fr;
+  grid-template-rows: repeat(12, auto) 1fr;
+  align-items: start;
 }
 .film + .film,
 .film + .court,
@@ -2650,22 +2653,29 @@ textarea.form-control {
 .evenement + .evenement {
   margin-top: 30px;
 }
+.film > *,
+.court > *,
+.evenement > * {
+  grid-column: 2/-1;
+  justify-self: start;
+}
 .film > img,
+.film > iframe,
 .court > img,
-.evenement > img {
-  float: left;
-  width: 23.3%;
-  margin-right: 10%;
+.court > iframe,
+.evenement > img,
+.evenement > iframe {
+  grid-column: 1;
+  grid-row: 1/-1;
+  width: 70%;
 }
 .film > iframe,
 .court > iframe,
 .evenement > iframe {
-  float: left;
-  width: calc(50% - 15px);
+  width: calc(100% - 30px);
   aspect-ratio: 16/9;
   height: auto;
   border: 0;
-  margin-right: 30px;
 }
 .film > .categorie,
 .court > .categorie,
@@ -2703,6 +2713,16 @@ textarea.form-control {
   line-height: 21px;
   margin-bottom: 8px;
 }
+.film > .realisateur,
+.court > .realisateur,
+.evenement > .realisateur {
+  grid-column: 2;
+}
+.film > .realisateur + .horaires,
+.court > .realisateur + .horaires,
+.evenement > .realisateur + .horaires {
+  grid-column: 3;
+}
 .film > .realisateur + .horaires::before,
 .court > .realisateur + .horaires::before,
 .evenement > .realisateur + .horaires::before {
@@ -2719,22 +2739,29 @@ textarea.form-control {
   margin-bottom: 8px;
 }
 @media (max-width: 767px) {
-  .film > img,
-  .court > img,
-  .evenement > img {
-    float: none;
+  .film,
+  .court,
+  .evenement {
     display: block;
-    width: 70%;
+  }
+  .film > img,
+  .film > iframe,
+  .court > img,
+  .court > iframe,
+  .evenement > img,
+  .evenement > iframe {
+    display: block;
     margin: 0 0 15px;
   }
   .film > iframe,
   .court > iframe,
   .evenement > iframe {
-    float: none;
-    display: block;
     width: 100%;
-    margin: 0 0 15px;
   }
+}
+
+.evenement {
+  grid-template-columns: 50% auto 1fr;
 }
 
 .annonce {

@@ -5,17 +5,15 @@ description: Ajouter, modifier ou retirer une actualité ou un évènement sur l
 
 # Actualités de l'accueil
 
-Les actualités sont dans `index.html`, sous le titre « Actualités », les plus
-récentes en haut. Deux formats, à copier depuis un bloc existant :
+Les actualités sont dans `index.html`, sous la ligne ▼▼▼ « COLLEZ LES
+NOUVELLES ACTUALITÉS », les plus récentes en haut. Deux formats, dans `modeles/` :
 
-- **Annonce courte** : `<div class="single-widget share-post-widget news-widget mb-50">`
-  avec un `<p>` et éventuellement un bouton
-  `<a href="..." target="_blank">Cliquer ici</a>`.
-- **Évènement** (film + débat…) : bloc `single-post-area style-2` avec une
-  bande-annonce YouTube à gauche (`https://www.youtube.com/embed/<identifiant>`)
-  et à droite catégorie « Évènement », titre, réalisateur·rice, date/heure/lieu
-  et une ligne de description. Pour l'identifiant YouTube : c'est la partie
-  après `v=` ou `youtu.be/` du lien fourni.
+- **Annonce** (`modeles/annonce.html`) : `<div class="annonce">` avec un `<p>`
+  et éventuellement un bouton `<a href="..." target="_blank">Cliquer ici</a>`.
+- **Évènement** (`modeles/evenement.html`) : `<article class="evenement">` avec
+  la bande-annonce YouTube (`<iframe src="https://www.youtube.com/embed/<identifiant>" ...>`),
+  catégorie, titre, réalisateur·rice, date/heure/lieu, description.
+  L'identifiant YouTube est la partie après `v=` ou `youtu.be/` du lien fourni.
 
 1. `git pull`, puis demande le texte, la date, le lieu et le lien de la
    bande-annonce si c'est un évènement.

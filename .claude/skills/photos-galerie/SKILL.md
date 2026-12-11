@@ -10,12 +10,10 @@ description: Ajouter des photos à la galerie du site ACNE (gallery.html), dans 
    en gardant des noms sans espaces ni accents, puis
    `python outils/reduire-images.py`.
 3. Dans `gallery.html` :
-   - année déjà présente : ajoute un bloc `<div class="col-6 col-md-3 ftco-animate">`
-     par photo au début de sa `row gallery`, en copiant un bloc existant
-     (le chemin apparaît deux fois : `background-image` et `href`) ;
-   - nouvelle année : ajoute une carte **en haut** de l'accordéon `#accordion`,
-     titre « Année AAAA », identifiants jamais utilisés,
-     `data-parent="#accordion"`, ouverte (`collapse show`) ; ferme l'ancienne
-     première carte.
+   - année déjà présente : ajoute une ligne
+     `<img src="img/bg-img/annee_AAAA/nom.jpg" loading="lazy">` par photo au
+     début de son `<div class="galerie">` ;
+   - nouvelle année : colle `modeles/annee-galerie.html` juste sous la ligne
+     ▼▼▼ et retire `open` de l'année précédente.
 4. Vérifie dans l'aperçu que les vignettes s'affichent et que le clic ouvre
    la photo en grand, puis `/publier`.

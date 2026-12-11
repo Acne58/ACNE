@@ -1,0 +1,35 @@
+<!-- ==============================================================================
+     MODÈLE : UNE PROGRAMMATION (bloc qui s'ouvre et se ferme au clic)
+     Sert dans deux pages :
+       - programmation_courts_métrages.html : pour commencer une nouvelle
+         programmation de courts métrages ;
+       - programmation_passee.html : pour archiver la programmation qui
+         vient de se terminer.
+     Où le coller : juste sous la ligne ▼▼▼ de la page.
+     Quoi copier  : de <details ...> jusqu'à </details> inclus.
+     À faire      : 1. écrire le nom de la programmation dans <summary>
+                    2. remplacer la semaine d'exemple par les vraies semaines
+                       (archives : coller ici toutes les <section class="seance">
+                       de programmation_en_cours.html)
+                    3. dans le bloc <details> suivant (l'ancienne première
+                       programmation), effacer le mot  open  pour qu'il
+                       s'affiche fermé : <details class="programmation">
+     ============================================================================== -->
+
+<details class="programmation" open>
+	<summary>2e programmation 2026 - 2027</summary>
+
+	<section class="seance">
+		<h2>Jeudi 5, dimanche 8, lundi 9 et mardi 10 novembre</h2>
+
+		<article class="court">
+			<img src="img/bg-img/films/nom_de_l_image.jpg" alt="" loading="lazy">
+			<p class="categorie">Court métrage</p>
+			<h3>Titre du court métrage</h3>
+			<p class="realisateur">Prénom Nom</p>
+			<p>France – Fiction – 2025 – 12 min</p>
+			<p>Résumé du court métrage en une ou deux phrases.</p>
+		</article>
+	</section>
+
+</details>

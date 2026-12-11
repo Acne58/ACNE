@@ -17,10 +17,10 @@ description: Ajouter une ou plusieurs séances (films de la semaine) à la progr
    récapitule ce que tu as compris avant d'écrire.
 3. Affiches : copie-les dans `img_originals/bg-img/films/` avec un nom en
    minuscules sans accents ni espaces, puis `python outils/reduire-images.py`.
-4. Dans `programmation_en_cours.html`, ajoute un bloc
-   `<div class="single-post-area style-2">` **en haut de la liste** (juste après
-   le titre « Programme »), en copiant un bloc existant. `mb-30` sur chaque
-   film sauf le dernier du bloc.
-5. Court métrage : même chose dans la **première carte** de l'accordéon de
-   `programmation_courts_métrages.html` (en haut).
+4. Dans `programmation_en_cours.html`, colle un bloc `<section class="seance">`
+   (pars de `modeles/semaine.html`) **juste sous la ligne ▼▼▼**, puis remplis-le.
+   Un `<article class="film">` par film ; supprime les lignes sans information.
+5. Court métrage : bloc de `modeles/semaine-court-metrage.html`, à coller dans
+   `programmation_courts_métrages.html` juste sous le `<summary>` du premier
+   `<details class="programmation" open>`.
 6. Termine avec la commande `/publier`.

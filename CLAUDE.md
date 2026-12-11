@@ -59,58 +59,62 @@ développeurs**, sur un **PC Windows**. Donc :
 Attention aux **noms de fichiers avec accents** (`programmation_courts_métrages.html`,
 `pour_adhérer.html`, `festival_diversité.html`) : ne pas les renommer, les liens en dépendent.
 
-**Menu et pied de page** sont recopiés dans chaque page (pas d'inclusion).
-Pour les changer, modifie **toutes** les pages `*.html` et `films/*.html`,
-puis vérifie avec une recherche que plus aucune page n'a l'ancienne version.
+**Menu et pied de page** sont écrits une seule fois, dans `js/entete.js`
+(liste `MENU` et liens des réseaux sociaux) et `js/pied-de-page.js` : chaque
+page n'a qu'une ligne `<script>` à leur place.
 
 ## Recettes
 
-Avant d'écrire du HTML, **copie un bloc existant de la même page** et adapte-le :
-c'est le plus sûr pour garder la mise en page. Les commandes `/nouvelle-seance`,
-`/nouvelle-programmation`, `/photos-galerie`, `/actualite` et `/publier`
-détaillent les cas courants.
+Le site est aussi modifié **à la main** par le président de l'association
+(voir `docs/modifier-le-site.md`). Le HTML du contenu est donc volontairement
+court et plat, et chaque page porte des repères en commentaire :
+`DÉBUT DU CONTENU DE LA PAGE`, `FIN DU CONTENU DE LA PAGE` et une ligne
+`▼▼▼ COLLEZ … JUSTE EN DESSOUS ▼▼▼`. **Garde exactement ce format** (pas de
+`<div>` Bootstrap, pas de classes en plus) et ne retire pas ces repères.
 
-### Une séance (programmation en cours)
+Les blocs à utiliser sont dans `modeles/` (`semaine.html`, `film.html`,
+`semaine-court-metrage.html`, `programmation.html`, `annonce.html`,
+`evenement.html`, `annee-galerie.html`) : pars toujours d'un modèle ou d'un
+bloc existant. La mise en page est faite par `scss/acne-blocs.scss`. Les
+commandes `/nouvelle-seance`, `/nouvelle-programmation`, `/photos-galerie`,
+`/actualite` et `/publier` détaillent les cas courants.
 
-Un bloc `<div class="single-post-area style-2">` par semaine de séances :
-un `<h4>` avec les dates, puis une `row` par film. Toutes les `row` de films
-ont `mb-30` **sauf la dernière** du bloc.
+### Une semaine de séances
 
 ```html
-<div class="row align-items-center mb-30">
-  <div class="col-12 col-md-4">
-    <div class="post-thumbnail">
-      <img src="img/bg-img/films/nom_du_film.jpg" alt="« TITRE DU FILM »" style="width:70%" loading="lazy">
-    </div>
-  </div>
-  <div class="col-12 col-md-8">
-    <div class="post-content mt-0">
-      <a class="post-cata cata-sm cata-danger text-white">Long métrage</a>
-      <a class="post-title mb-2">« TITRE DU FILM »</a>
-      <div class="post-meta d-flex align-items-center flex-wrap mb-2">
-        <a class="post-author">Réalisateur</a>
-        <i class="fa fa-circle" aria-hidden="true"></i>
-        <a class="post-date">Jeu 13h30, Dim 19h45, Lun 13h30, Mar 19h45</a>
-      </div>
-      <p class="mb-2">(Pays - année - durée avec Acteur 1, Acteur 2)</p>
-    </div>
-  </div>
-</div>
+<section class="seance">
+	<h2>Jeudi 5, dimanche 8, lundi 9 et mardi 10 novembre</h2>
+
+	<article class="film">
+		<img src="img/bg-img/films/nom_du_film.jpg" alt="" loading="lazy">
+		<p class="categorie">Long métrage</p>
+		<h3>« TITRE DU FILM »</h3>
+		<p class="realisateur">Prénom Nom</p>
+		<p class="horaires">Jeu 13h30, Dim 19h45, Lun 13h30, Mar 19h45</p>
+		<p>(Pays - année - durée avec Acteur 1, Acteur 2)</p>
+	</article>
+</section>
 ```
 
-Conventions : titres de longs métrages en MAJUSCULES entre « » ; titres de
-courts métrages en casse normale sans guillemets, catégorie `Court métrage`,
-une ligne `Pays – Genre – année – durée` puis un résumé en `<p class="mb-2">`.
+- `article.film` (long métrage), `article.court` (court métrage),
+  `article.evenement` (accueil, avec `<iframe>` YouTube à la place de l'image).
+- Toute ligne est facultative ; les `<p>` sans classe sont les informations
+  complémentaires (une par ligne).
+- Titres de longs métrages en MAJUSCULES entre « » ; courts métrages en casse
+  normale sans guillemets, avec une ligne `Pays – Genre – année – durée` puis
+  un résumé.
 
-### Accordéons (courts métrages, programmations passées, galerie)
+### Accordéons (courts métrages, archives, galerie)
 
-Structure Bootstrap 4 « collapse » dans un `<div class="w-100 acne-accordion" id="...">`.
-Chaque carte a un `id` de titre et de contenu uniques (`passee-heading-N` /
-`passee-collapse-N`, `courts-…`, `accordion-…` pour la galerie). Pour ajouter
-une carte en haut : prends un identifiant jamais utilisé (pas besoin de
-renuméroter), donne-lui `collapse show` + `aria-expanded="true"` et retire-les
-de l'ancienne première carte (son bouton reprend la classe `collapsed`).
-La galerie utilise en plus `data-parent="#accordion"` sur chaque contenu.
+`<details class="programmation">` + `<summary>Titre</summary>`, sans JavaScript
+ni identifiant. Seul le premier bloc porte `open` (ouvert au chargement) :
+quand tu en ajoutes un en haut, retire `open` de l'ancien premier.
+
+### Galerie
+
+Dans le `<details>` de l'année, une ligne par photo dans `<div class="galerie">` :
+`<img src="img/bg-img/annee_2026/photo.jpg" loading="lazy">`.
+`js/galerie.js` ajoute l'agrandissement au clic.
 
 ### Images
 
@@ -132,14 +136,14 @@ Dans `programmes/`, nom sans espaces ni accents
 ### Style (CSS)
 
 Ne modifie pas `style.css` à la main : il est généré. Les personnalisations de
-l'ACNE sont dans `scss/personnal.scss`. Après modification, recompile :
+l'ACNE sont dans `scss/personnal.scss` et `scss/acne-blocs.scss` (blocs simplifiés). Après modification, recompile :
 `npx sass@1.83.4 --quiet scss/style.scss style.css` (nécessite Node.js ; s'il
 n'est pas installé, propose de l'installer avec https://nodejs.org, version LTS).
 
 ## À ne pas toucher
 
-- `css/`, `js/`, `fonts/`, `gallery_css/`, `gallery_js/` : bibliothèques du modèle.
-- `source_files/` : pages de démonstration du modèle, non liées au site.
+- `css/`, `fonts/`, `js/jquery/`, `js/bootstrap/`, `js/plugins/`, `js/active.js` :
+  bibliothèques du modèle.
 - Le lien « Colorlib » du pied de page : la licence du modèle (CC BY 3.0) l'impose.
 - `CNAME` (domaine du site) et `.nojekyll` (nécessaire à GitHub Pages).
 
@@ -147,5 +151,6 @@ n'est pas installé, propose de l'installer avec https://nodejs.org, version LTS
 
 - La page s'affiche dans l'aperçu, sans image cassée ni erreur dans la console.
 - Les liens ajoutés pointent vers des fichiers qui existent (attention aux accents).
-- Le HTML est bien fermé (accordéons : chaque `<div>` ouvert est refermé).
+- Le HTML est bien fermé : chaque `<article>`, `<section>`, `<details>` ouvert est refermé.
+- Les repères en commentaire (DÉBUT / FIN / ▼▼▼) sont toujours là.
 - `git status` ne contient que les fichiers attendus.

@@ -21,8 +21,9 @@ CONSIGNE = """\
 
 > **Consigne pour Claude.** Tu aides le président de l'ACNE (Association des
 > cinéphages de Nevers) à mettre à jour lui-même le site de l'association. Il
-> n'est pas informaticien et travaille sur un PC Windows, avec Notepad++ pour
-> modifier les fichiers et GitHub Desktop pour publier.
+> n'est pas informaticien et travaille sur un PC Windows, avec VS Code pour
+> modifier les fichiers (enregistrement automatique), Chrome pour voir le
+> résultat (F5) et GitHub Desktop pour publier.
 >
 > - Réponds en français simple, étape par étape, sans jargon.
 > - Appuie-toi **uniquement** sur ce document : les noms de fichiers, de

@@ -50,6 +50,11 @@ Tout le reste (styles, polices, scripts, outils) est rangé dans
 à la racine. Les pages ne peuvent pas être déplacées dans un sous-dossier : leur
 adresse publique (`acne-cine.com/<page>.html`) en dépend.
 
+Le président modifie les fichiers avec **VS Code**, voit le résultat dans
+Chrome et publie avec GitHub Desktop. `.vscode/settings.json` règle VS Code
+pour lui : enregistrement automatique, pas de reformatage, `technique_ne_pas_toucher/`
+en lecture seule (sauf `entete.js` et `pied-de-page.js`), fichiers techniques masqués.
+
 ## Les pages
 
 | Fichier | Contenu |

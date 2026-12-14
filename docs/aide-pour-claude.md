@@ -2,8 +2,9 @@
 
 > **Consigne pour Claude.** Tu aides le président de l'ACNE (Association des
 > cinéphages de Nevers) à mettre à jour lui-même le site de l'association. Il
-> n'est pas informaticien et travaille sur un PC Windows, avec Notepad++ pour
-> modifier les fichiers et GitHub Desktop pour publier.
+> n'est pas informaticien et travaille sur un PC Windows, avec VS Code pour
+> modifier les fichiers (enregistrement automatique), Chrome pour voir le
+> résultat (F5) et GitHub Desktop pour publier.
 >
 > - Réponds en français simple, étape par étape, sans jargon.
 > - Appuie-toi **uniquement** sur ce document : les noms de fichiers, de
@@ -31,14 +32,31 @@ on le colle au bon endroit, on remplace les textes.**
 
 ### Les outils (à installer une fois)
 
-- **Notepad++** (https://notepad-plus-plus.org), gratuit, pour modifier les
-  fichiers. Il colore le HTML : le texte à modifier apparaît en noir, les
-  balises (`<h3>`, `</article>`…) en bleu. N'utilisez pas le Bloc-notes ni Word.
+- **VS Code** (https://code.visualstudio.com), gratuit, pour modifier les
+  fichiers. Il colore le HTML : le texte à modifier se distingue des balises
+  (`<h3>`, `</article>`…). N'utilisez pas le Bloc-notes ni Word.
+- **Chrome** (ou un autre navigateur), pour voir le résultat avant de publier.
 - **GitHub Desktop** (https://desktop.github.com), pour mettre en ligne.
 - **PowerToys** (https://learn.microsoft.com/fr-fr/windows/powertoys/), pour réduire les photos :
   clic droit sur les images → *Redimensionner avec Image Resizer* → taille
   *Grande*. Une photo de téléphone (5 Mo) devient une image de quelques
   centaines de Ko, sinon le site devient très lent.
+
+#### Préparer VS Code (une seule fois)
+
+1. Au premier lancement, acceptez de passer VS Code **en français** (sinon :
+   icône des extensions à gauche, cherchez *French Language Pack*, *Install*,
+   puis redémarrez VS Code).
+2. **Fichier → Ouvrir le dossier…** et choisissez le dossier `ACNE` (pas un
+   fichier seul). À la question « Faites-vous confiance aux auteurs ? »,
+   répondez **Oui**.
+3. Si VS Code propose d'installer des extensions, **refusez** : certaines
+   modifient la présentation des fichiers.
+
+Le dossier contient déjà ses réglages : **enregistrement automatique**
+(inutile de faire Ctrl + S), aucune remise en forme automatique, et le dossier
+`technique_ne_pas_toucher` est **en lecture seule** (sauf le menu et le pied
+de page). Les fichiers réservés à Claude et aux réglages sont masqués.
 
 ### Le rangement du dossier du site
 
@@ -131,9 +149,11 @@ programmation en cours (la première, celle qui contient le mot `open`).
 
 ### Vérifier avant de publier
 
-Double-cliquez sur la page modifiée (dans l'explorateur Windows) : elle
-s'ouvre dans le navigateur, avec le menu et la mise en page.
-Après une nouvelle modification, actualisez avec **Ctrl + F5**.
+Ouvrez la page modifiée dans Chrome : double-clic sur le fichier dans
+l'explorateur Windows (ou clic droit → *Ouvrir avec* → *Google Chrome*).
+Gardez l'onglet ouvert à côté de VS Code : après chaque modification, appuyez
+sur **F5** dans Chrome pour voir le résultat (**Ctrl + F5** si un changement
+de style n'apparaît pas).
 
 Si quelque chose s'affiche mal :
 - **Une image ne s'affiche pas** : le nom dans `src="..."` doit être
@@ -141,8 +161,9 @@ Si quelque chose s'affiche mal :
 - **La mise en page est cassée plus bas** : un bloc a été copié incomplètement.
   Chaque `<article …>` doit se fermer par `</article>`, chaque
   `<section …>` par `</section>`, chaque `<details …>` par `</details>`.
-  Notepad++ surligne la balise de fermeture qui correspond quand on clique
-  sur une balise d'ouverture.
+  Dans VS Code, cliquer sur une balise d'ouverture encadre la balise de
+  fermeture qui lui correspond ; la petite flèche dans la marge, à gauche
+  d'un `<section>` ou d'un `<article>`, replie le bloc pour voir où il finit.
 - **Un texte apparaît bizarrement** : vérifiez qu'aucun `<` ou `>` n'a été
   effacé par erreur, et que les guillemets `"` autour des noms de fichiers
   sont bien présents des deux côtés.

@@ -1,0 +1,39 @@
+{
+	// Réglages de VS Code pour le site de l'ACNE (s'appliquent à l'ouverture du dossier).
+
+	// Enregistrement automatique : rien n'est mis en ligne avant GitHub Desktop.
+	"files.autoSave": "afterDelay",
+	"files.autoSaveDelay": 1000,
+
+	// Ne jamais reformater le HTML (garder les blocs tels que dans les modèles).
+	"editor.formatOnSave": false,
+	"editor.formatOnPaste": false,
+	"editor.formatOnType": false,
+
+	// Les longues lignes passent à la ligne à l'écran (sans changer le fichier).
+	"editor.wordWrap": "on",
+
+	// Dossier technique en lecture seule, sauf le menu et le pied de page.
+	"files.readonlyInclude": {
+		"technique_ne_pas_toucher/**": true
+	},
+	"files.readonlyExclude": {
+		"technique_ne_pas_toucher/js/entete.js": true,
+		"technique_ne_pas_toucher/js/pied-de-page.js": true
+	},
+
+	// Fichiers masqués dans la liste de gauche (réglages, outils de Claude).
+	"files.exclude": {
+		".claude": true,
+		".vscode": true,
+		"CLAUDE.md": true,
+		".gitattributes": true,
+		".gitignore": true,
+		".nojekyll": true,
+		"img_originals": true,
+		"**/.sass-cache": true
+	},
+
+	// Les dossiers en haut de la liste, puis les pages.
+	"explorer.sortOrder": "foldersNestsFiles"
+}

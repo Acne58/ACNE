@@ -9,7 +9,7 @@ description: Mettre en ligne les modifications du site ACNE (aperçu, validation
    (« la page Programmation : 2 films ajoutés », « 12 photos dans la galerie 2026 »).
    Rien n'a changé → dis-le et arrête-toi.
 2. Si des images ont été ajoutées dans `img_originals/`, lance
-   `python outils/reduire-images.py` et vérifie qu'aucune image de `img/` modifiée
+   `python technique_ne_pas_toucher/outils/reduire-images.py` et vérifie qu'aucune image de `img/` modifiée
    ne dépasse ~1 Mo (`git diff --cached --stat` après `git add`).
 3. Lance l'aperçu (configuration `site-acne` de `.claude/launch.json`), ouvre
    chaque page modifiée, vérifie : pas d'image cassée, pas d'erreur console,

@@ -36,7 +36,7 @@ var RESEAUX = {
 (function () {
 	var script = document.currentScript;
 	// Adresse du dossier du site (fonctionne aussi pour les pages du dossier films/)
-	var racine = script.src.replace(/js\/entete\.js(\?.*)?$/, "");
+	var racine = script.src.replace(/technique_ne_pas_toucher\/js\/entete\.js(\?.*)?$/, "");
 	var pageActuelle = decodeURIComponent(location.pathname).split("/").pop() || "index.html";
 
 	function estActive(entree) {

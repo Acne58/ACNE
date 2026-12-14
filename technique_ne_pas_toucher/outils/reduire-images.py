@@ -11,7 +11,7 @@ version réduite de chaque image nouvelle ou modifiée :
 Une image déjà assez petite est copiée telle quelle.
 
 Utilisation (depuis le dossier du site) :
-    python outils/reduire-images.py
+    python technique_ne_pas_toucher/outils/reduire-images.py
 Prérequis : Pillow  ->  python -m pip install pillow
 """
 import shutil
@@ -23,7 +23,7 @@ try:
 except ImportError:
     sys.exit("Pillow manque. Installez-le avec :  python -m pip install pillow")
 
-SITE = Path(__file__).resolve().parent.parent
+SITE = Path(__file__).resolve().parents[2]
 ORIG = SITE / "img_originals"
 WEB = SITE / "img"
 RESIZABLE = {".jpg", ".jpeg", ".png"}

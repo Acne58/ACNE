@@ -8,11 +8,11 @@ var CONTACT = "contact@acne-cine.com";
 
 // ---------------------------------------------------------------------
 //  Ne rien modifier en dessous de cette ligne
-//  (les liens des réseaux sociaux sont dans js/entete.js)
+//  (les liens des réseaux sociaux sont dans entete.js, même dossier)
 // ---------------------------------------------------------------------
 (function () {
 	var script = document.currentScript;
-	var racine = script.src.replace(/js\/pied-de-page\.js(\?.*)?$/, "");
+	var racine = script.src.replace(/technique_ne_pas_toucher\/js\/pied-de-page\.js(\?.*)?$/, "");
 
 	script.insertAdjacentHTML("beforebegin",
 		'<footer class="footer-area">' +

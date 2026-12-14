@@ -16,7 +16,7 @@ description: Ajouter une ou plusieurs séances (films de la semaine) à la progr
    Les infos peuvent venir d'un PDF ou d'un document fourni : lis-le et
    récapitule ce que tu as compris avant d'écrire.
 3. Affiches : copie-les dans `img_originals/bg-img/films/` avec un nom en
-   minuscules sans accents ni espaces, puis `python outils/reduire-images.py`.
+   minuscules sans accents ni espaces, puis `python technique_ne_pas_toucher/outils/reduire-images.py`.
 4. Dans `programmation_en_cours.html`, colle un bloc `<section class="seance">`
    (pars de `modeles/semaine.html`) **juste sous la ligne ▼▼▼**, puis remplis-le.
    Un `<article class="film">` par film ; supprime les lignes sans information.

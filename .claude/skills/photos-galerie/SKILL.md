@@ -8,7 +8,7 @@ description: Ajouter des photos à la galerie du site ACNE (gallery.html), dans 
 1. `git pull`. Demande où sont les photos (un dossier du PC) et l'année.
 2. Copie-les dans `img_originals/bg-img/annee_AAAA/` (crée le dossier si besoin),
    en gardant des noms sans espaces ni accents, puis
-   `python outils/reduire-images.py`.
+   `python technique_ne_pas_toucher/outils/reduire-images.py`.
 3. Dans `gallery.html` :
    - année déjà présente : ajoute une ligne
      `<img src="img/bg-img/annee_AAAA/nom.jpg" loading="lazy">` par photo au

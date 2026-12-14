@@ -15,6 +15,22 @@ on le colle au bon endroit, on remplace les textes.**
   *Grande*. Une photo de téléphone (5 Mo) devient une image de quelques
   centaines de Ko, sinon le site devient très lent.
 
+## Le rangement du dossier du site
+
+```
+docs/                        les guides (dont celui-ci)
+img/                         affiches et photos
+modeles/                     les blocs à copier-coller
+programmes/                  les PDF des programmes
+films/                       anciennes pages (on n'y touche plus)
+technique_ne_pas_toucher/    le fonctionnement du site : NE PAS MODIFIER
+index.html, programmation_en_cours.html, …   les pages du site
+```
+
+Tout ce qui est en dehors de `technique_ne_pas_toucher` est fait pour être
+modifié. Seule exception : le menu et l'adresse de contact, rangés dans ce
+dossier (voir le tableau ci-dessous). On n'y touche que rarement.
+
 ## Où se trouve quoi
 
 | Je veux modifier… | Fichier |
@@ -24,8 +40,8 @@ on le colle au bon endroit, on remplace les textes.**
 | Les archives (programmations passées) | `programmation_passee.html` |
 | Les actualités et évènements de l'accueil | `index.html` |
 | Les photos de la galerie | `gallery.html` |
-| Le menu ou les réseaux sociaux | `js/entete.js` |
-| L'adresse de contact en bas des pages | `js/pied-de-page.js` |
+| Le menu ou les réseaux sociaux | `technique_ne_pas_toucher/js/entete.js` |
+| L'adresse de contact en bas des pages | `technique_ne_pas_toucher/js/pied-de-page.js` |
 | Les affiches et images des films | dossier `img/bg-img/films/` |
 | Les photos de la galerie | dossier `img/bg-img/annee_AAAA/` |
 | Les PDF des programmes | dossier `programmes/` |

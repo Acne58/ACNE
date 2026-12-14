@@ -41,6 +41,15 @@ développeurs**, sur un **PC Windows**. Donc :
 (ne jamais réécrire l'historique : pas de `reset --hard`, pas de `push --force`).
 `git log --oneline` permet de retrouver la modification à annuler.
 
+## Organisation des dossiers
+
+À la racine, **uniquement ce qu'on modifie pour faire vivre le site** : les pages
+`.html`, `img/`, `programmes/`, `modeles/`, `docs/` (et `films/`, anciennes pages).
+Tout le reste (styles, polices, scripts, outils) est rangé dans
+`technique_ne_pas_toucher/`. Garde cette séparation : n'ajoute pas de fichier technique
+à la racine. Les pages ne peuvent pas être déplacées dans un sous-dossier : leur
+adresse publique (`acne-cine.com/<page>.html`) en dépend.
+
 ## Les pages
 
 | Fichier | Contenu |
@@ -59,8 +68,8 @@ développeurs**, sur un **PC Windows**. Donc :
 Attention aux **noms de fichiers avec accents** (`programmation_courts_métrages.html`,
 `pour_adhérer.html`, `festival_diversité.html`) : ne pas les renommer, les liens en dépendent.
 
-**Menu et pied de page** sont écrits une seule fois, dans `js/entete.js`
-(liste `MENU` et liens des réseaux sociaux) et `js/pied-de-page.js` : chaque
+**Menu et pied de page** sont écrits une seule fois, dans `technique_ne_pas_toucher/js/entete.js`
+(liste `MENU` et liens des réseaux sociaux) et `technique_ne_pas_toucher/js/pied-de-page.js` : chaque
 page n'a qu'une ligne `<script>` à leur place.
 
 ## Recettes
@@ -75,7 +84,7 @@ court et plat, et chaque page porte des repères en commentaire :
 Les blocs à utiliser sont dans `modeles/` (`semaine.html`, `film.html`,
 `semaine-court-metrage.html`, `programmation.html`, `annonce.html`,
 `evenement.html`, `annee-galerie.html`) : pars toujours d'un modèle ou d'un
-bloc existant. La mise en page est faite par `scss/acne-blocs.scss`. Les
+bloc existant. La mise en page est faite par `technique_ne_pas_toucher/scss/acne-blocs.scss`. Les
 commandes `/nouvelle-seance`, `/nouvelle-programmation`, `/photos-galerie`,
 `/actualite` et `/publier` détaillent les cas courants.
 
@@ -114,7 +123,7 @@ quand tu en ajoutes un en haut, retire `open` de l'ancien premier.
 
 Dans le `<details>` de l'année, une ligne par photo dans `<div class="galerie">` :
 `<img src="img/bg-img/annee_2026/photo.jpg" loading="lazy">`.
-`js/galerie.js` ajoute l'agrandissement au clic.
+`technique_ne_pas_toucher/js/galerie.js` ajoute l'agrandissement au clic.
 
 ### Images
 
@@ -122,7 +131,7 @@ Dans le `<details>` de l'année, une ligne par photo dans `<div class="galerie">
   plusieurs Mo et rendraient le site lent.
 - Copie l'original dans `img_originals/` au **même chemin** que l'image du site
   (affiches : `img_originals/bg-img/films/`, photos : `img_originals/bg-img/annee_AAAA/`),
-  puis lance `python outils/reduire-images.py`, qui écrit la version réduite dans `img/`.
+  puis lance `python technique_ne_pas_toucher/outils/reduire-images.py`, qui écrit la version réduite dans `img/`.
   Si Pillow manque : `python -m pip install pillow`.
 - Noms de fichiers : minuscules, sans espaces ni accents (`les_roches_rouges.jpg`).
 - `img_originals/` n'est pas versionné (`.gitignore`) : il reste sur le PC.
@@ -135,15 +144,17 @@ Dans `programmes/`, nom sans espaces ni accents
 
 ### Style (CSS)
 
-Ne modifie pas `style.css` à la main : il est généré. Les personnalisations de
-l'ACNE sont dans `scss/personnal.scss` et `scss/acne-blocs.scss` (blocs simplifiés). Après modification, recompile :
-`npx sass@1.83.4 --quiet scss/style.scss style.css` (nécessite Node.js ; s'il
+Ne modifie pas `technique_ne_pas_toucher/style.css` à la main : il est généré. Les personnalisations de
+l'ACNE sont dans `technique_ne_pas_toucher/scss/personnal.scss` et `technique_ne_pas_toucher/scss/acne-blocs.scss` (blocs simplifiés). Après modification, recompile :
+`npx sass@1.83.4 --quiet technique_ne_pas_toucher/scss/style.scss technique_ne_pas_toucher/style.css` (nécessite Node.js ; s'il
 n'est pas installé, propose de l'installer avec https://nodejs.org, version LTS).
 
 ## À ne pas toucher
 
-- `css/`, `fonts/`, `js/jquery/`, `js/bootstrap/`, `js/plugins/`, `js/active.js` :
-  bibliothèques du modèle.
+- Dans `technique_ne_pas_toucher/`, tout sauf les fichiers ACNE cités plus haut (`js/entete.js`,
+  `js/pied-de-page.js`, `js/galerie.js`, `scss/personnal.scss`, `scss/acne-blocs.scss`,
+  `outils/`). `css/`, `fonts/`, `js/jquery/`, `js/bootstrap/`, `js/plugins/`,
+  `js/active.js` sont les bibliothèques du modèle.
 - Le lien « Colorlib » du pied de page : la licence du modèle (CC BY 3.0) l'impose.
 - `CNAME` (domaine du site) et `.nojekyll` (nécessaire à GitHub Pages).
 

@@ -6,6 +6,7 @@ Site statique (HTML, CSS, jQuery) publié par GitHub Pages depuis la branche `ma
 
 - **Modifier le site à la main** (copier-coller des modèles du dossier `modeles/`) : [docs/modifier-le-site.md](docs/modifier-le-site.md).
 - **Modifier le site avec Claude** : [docs/guide-benevoles.md](docs/guide-benevoles.md).
+- **Aide de Claude gratuit** (fichier à déposer dans un Projet Claude) : [docs/aide-pour-claude.md](docs/aide-pour-claude.md).
 - **Mise en ligne / nom de domaine** : [docs/mise-en-ligne.md](docs/mise-en-ligne.md).
 - **Fonctionnement du site** (pages, conventions, images) : [CLAUDE.md](CLAUDE.md).
 

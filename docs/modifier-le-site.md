@@ -56,8 +56,9 @@ indique où coller les nouveaux blocs.
 
 ### Ajouter une semaine de séances
 
-1. Copiez l'affiche de chaque film dans `img/bg-img/films/`, avec un nom simple :
-   minuscules, sans espaces ni accents (`les_roches_rouges.jpg`).
+1. Réduisez l'affiche de chaque film avec PowerToys (taille *Grande*), puis
+   copiez-la dans `img/bg-img/films/`, avec un nom simple : minuscules, sans
+   espaces ni accents (`les_roches_rouges.jpg`).
 2. Ouvrez `modeles/semaine.html`, copiez de `<section class="seance">` jusqu'à
    `</section>`.
 3. Ouvrez `programmation_en_cours.html`, collez juste sous la ligne ▼▼▼.
@@ -136,3 +137,21 @@ Le site est à jour 1 à 2 minutes plus tard. Toutes les versions précédentes
 sont conservées : en cas d'erreur, on peut toujours revenir en arrière
 (dans GitHub Desktop, onglet *History*, clic droit sur la modification →
 *Revert changes in commit*).
+
+## Demander de l'aide à Claude (gratuit)
+
+Claude peut répondre aux questions (« comment j'ajoute un film ? »), écrire
+un bloc de séance à partir des informations du film, ou trouver l'erreur
+dans un bloc qu'on lui colle. Il ne modifie pas les fichiers lui-même : on
+recopie ce qu'il propose.
+
+Une seule fois :
+1. installez Claude (https://claude.ai/download) et créez un compte gratuit ;
+2. ouvrez **Projets → Nouveau projet**, nommez-le « Site ACNE » ;
+3. ajoutez aux connaissances du projet le fichier `docs/aide-pour-claude.md`.
+
+Ensuite, ouvrez toujours ce projet pour poser vos questions : Claude connaît
+alors les fichiers, les modèles et les repères du site.
+
+Quand ce guide ou les modèles changent, `docs/aide-pour-claude.md` est mis à
+jour aussi : remplacez-le dans le projet.

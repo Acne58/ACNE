@@ -149,6 +149,14 @@ l'ACNE sont dans `technique_ne_pas_toucher/scss/personnal.scss` et `technique_ne
 `npx sass@1.83.4 --quiet technique_ne_pas_toucher/scss/style.scss technique_ne_pas_toucher/style.css` (nécessite Node.js ; s'il
 n'est pas installé, propose de l'installer avec https://nodejs.org, version LTS).
 
+### Aide pour Claude gratuit
+
+`docs/aide-pour-claude.md` est **généré** (ne pas le modifier à la main) : il
+réunit `docs/modifier-le-site.md` et `modeles/` pour un Projet Claude gratuit
+du président. Après toute modification du guide ou des modèles, relance
+`python technique_ne_pas_toucher/outils/faire-aide-claude.py` et dis à la
+personne de remplacer le fichier dans son projet Claude.
+
 ## À ne pas toucher
 
 - Dans `technique_ne_pas_toucher/`, tout sauf les fichiers ACNE cités plus haut (`js/entete.js`,

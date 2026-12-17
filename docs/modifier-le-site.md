@@ -4,33 +4,24 @@ Ce guide explique comment mettre à jour le site en modifiant directement les
 fichiers, sans connaissance particulière. Le principe : **on copie un modèle,
 on le colle au bon endroit, on remplace les textes.**
 
-## Les outils (à installer une fois)
+## Les outils
 
-- **VS Code** (https://code.visualstudio.com), gratuit, pour modifier les
-  fichiers. Il colore le HTML : le texte à modifier se distingue des balises
-  (`<h3>`, `</article>`…). N'utilisez pas le Bloc-notes ni Word.
-- **Chrome** (ou un autre navigateur), pour voir le résultat avant de publier.
-- **GitHub Desktop** (https://desktop.github.com), pour mettre en ligne.
-- **PowerToys** (https://learn.microsoft.com/fr-fr/windows/powertoys/), pour réduire les photos :
-  clic droit sur les images → *Redimensionner avec Image Resizer* → taille
-  *Grande*. Une photo de téléphone (5 Mo) devient une image de quelques
-  centaines de Ko, sinon le site devient très lent.
+L'installation (une seule fois) est décrite pas à pas dans
+[installation-pc-president.md](installation-pc-president.md).
 
-### Préparer VS Code (une seule fois)
+- **VS Code**, pour modifier les fichiers. Il ouvre le dossier `ACNE` en
+  entier ; le texte à modifier se distingue des balises (`<h3>`,
+  `</article>`…). Enregistrement automatique : inutile de faire Ctrl + S.
+  N'utilisez pas le Bloc-notes ni Word.
+- **Chrome**, pour voir le résultat avant de publier (F5 pour actualiser).
+- **GitHub Desktop**, pour récupérer la dernière version et mettre en ligne.
+- **PowerToys**, pour réduire les photos : clic droit sur les images →
+  *Redimensionner avec Image Resizer* → taille *Grande*. Une photo de
+  téléphone (5 Mo) devient une image de quelques centaines de Ko, sinon le
+  site devient très lent.
 
-1. Au premier lancement, acceptez de passer VS Code **en français** (sinon :
-   icône des extensions à gauche, cherchez *French Language Pack*, *Install*,
-   puis redémarrez VS Code).
-2. **Fichier → Ouvrir le dossier…** et choisissez le dossier `ACNE` (pas un
-   fichier seul). À la question « Faites-vous confiance aux auteurs ? »,
-   répondez **Oui**.
-3. Si VS Code propose d'installer des extensions, **refusez** : certaines
-   modifient la présentation des fichiers.
-
-Le dossier contient déjà ses réglages : **enregistrement automatique**
-(inutile de faire Ctrl + S), aucune remise en forme automatique, et le dossier
-`technique_ne_pas_toucher` est **en lecture seule** (sauf le menu et le pied
-de page). Les fichiers réservés à Claude et aux réglages sont masqués.
+Le dossier `technique_ne_pas_toucher` est en lecture seule dans VS Code (sauf
+le menu et le pied de page).
 
 ## Le rangement du dossier du site
 
@@ -68,6 +59,12 @@ Dans chaque page, le contenu modifiable est encadré par deux gros commentaires
 `DÉBUT DU CONTENU DE LA PAGE` et `FIN DU CONTENU DE LA PAGE`.
 **On ne touche à rien en dehors.** Une ligne `▼▼▼ COLLEZ … JUSTE EN DESSOUS ▼▼▼`
 indique où coller les nouveaux blocs.
+
+## Avant chaque modification
+
+Dans GitHub Desktop, cliquez sur **Fetch origin** (en haut), puis sur
+**Pull origin** s'il apparaît : vous récupérez ainsi la dernière version du
+site, si quelqu'un d'autre l'a modifié entre-temps.
 
 ## Les recettes
 

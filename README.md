@@ -4,6 +4,7 @@ Site de l'association : https://acne-cine.com
 
 Site statique (HTML, CSS, jQuery) publié par GitHub Pages depuis la branche `main`.
 
+- **Installer le PC du président** (GitHub Desktop, VS Code, Chrome, PowerToys, Claude) : [docs/installation-pc-president.md](docs/installation-pc-president.md).
 - **Modifier le site à la main** (copier-coller des modèles du dossier `modeles/`) : [docs/modifier-le-site.md](docs/modifier-le-site.md).
 - **Modifier le site avec Claude** : [docs/guide-benevoles.md](docs/guide-benevoles.md).
 - **Aide de Claude gratuit** (fichier à déposer dans un Projet Claude) : [docs/aide-pour-claude.md](docs/aide-pour-claude.md).

@@ -176,7 +176,7 @@ Dans GitHub Desktop :
    cliquez sur **Commit to main** ;
 3. cliquez sur **Push origin** en haut.
 
-Le site est à jour 1 à 2 minutes plus tard. Toutes les versions précédentes
+Le site est à jour quelques instants plus tard. Toutes les versions précédentes
 sont conservées : en cas d'erreur, on peut toujours revenir en arrière
 (dans GitHub Desktop, onglet *History*, clic droit sur la modification →
 *Revert changes in commit*).

@@ -2,7 +2,8 @@
 
 Site vitrine statique : HTML + CSS (compilé depuis SCSS) + jQuery, sur le modèle
 « Vizew » de Colorlib. Aucun outil de build : les fichiers du dépôt sont publiés
-tels quels par **GitHub Pages** à chaque push sur `main`.
+tels quels : l'hébergement web **OVH** de l'association est relié au dépôt
+GitHub et récupère `main` à chaque push (voir `docs/mise-en-ligne.md`).
 
 ## À qui tu parles
 
@@ -33,7 +34,7 @@ développeurs**, sur un **PC Windows**. Donc :
    `git add -A`, `git commit` avec un message en français qui décrit le
    changement (ex. « Ajout de la séance du 12 novembre »), puis `git push`.
    - Toujours directement sur `main` : **jamais de branche ni de pull request**.
-   - Le site public est à jour 1 à 2 minutes après. Dis-le à la personne.
+   - Le site public est mis à jour par OVH quelques instants après. Dis-le à la personne.
 6. Si `git push` est refusé parce que quelqu'un d'autre a publié entre-temps :
    `git pull --rebase`, vérifie que rien n'a été perdu, puis `git push`.
 
@@ -169,7 +170,6 @@ personne de remplacer le fichier dans son projet Claude.
   `outils/`). `css/`, `fonts/`, `js/jquery/`, `js/bootstrap/`, `js/plugins/`,
   `js/active.js` sont les bibliothèques du modèle.
 - Le lien « Colorlib » du pied de page : la licence du modèle (CC BY 3.0) l'impose.
-- `CNAME` (domaine du site) et `.nojekyll` (nécessaire à GitHub Pages).
 
 ## Vérifications avant publication
 

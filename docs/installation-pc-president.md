@@ -14,17 +14,16 @@ l'adresse e-mail du président.
 | **PowerToys** | réduire les photos et les affiches |
 | **Claude** (gratuit) | poser des questions sur la modification du site |
 
-Le dépôt du site est `Flip437/ACNE` sur GitHub (ou `<organisation>/ACNE` s'il a
-été transféré à l'association, voir [mise-en-ligne.md](mise-en-ligne.md)).
+Le dépôt du site est `Flip437/ACNE` sur GitHub (ou `<compte-asso>/ACNE` s'il a
+été transféré sur le compte GitHub de l'association, voir [mise-en-ligne.md](mise-en-ligne.md)).
 
 ## 1. Compte GitHub et accès au site
 
 1. Sur https://github.com, cliquez sur **Sign up** et créez un compte gratuit
    avec l'adresse e-mail du président. Notez l'identifiant et le mot de passe.
-2. **Donner l'accès au dépôt** (à faire par le propriétaire du dépôt) :
-   - dépôt personnel : sur la page du dépôt, *Settings → Collaborators →
-     Add people*, et saisissez l'identifiant du président ;
-   - dépôt de l'association : *Organisation → People → Invite member*.
+2. **Donner l'accès au dépôt** (à faire depuis le compte propriétaire du
+   dépôt) : sur la page du dépôt, *Settings → Collaborators → Add people*, et
+   saisissez l'identifiant du président.
 3. Le président reçoit un e-mail d'invitation : cliquez sur **Accept invitation**.
 
 ## 2. GitHub Desktop et récupération du site

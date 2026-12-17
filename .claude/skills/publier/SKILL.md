@@ -1,6 +1,6 @@
 ---
 name: publier
-description: Mettre en ligne les modifications du site ACNE (aperçu, validation, enregistrement et publication sur GitHub Pages). À utiliser quand la personne veut publier, mettre en ligne ou « envoyer » ses changements.
+description: Mettre en ligne les modifications du site ACNE (aperçu, validation, enregistrement et publication sur le site, hébergé chez OVH). À utiliser quand la personne veut publier, mettre en ligne ou « envoyer » ses changements.
 ---
 
 # Publier le site
@@ -17,7 +17,7 @@ description: Mettre en ligne les modifications du site ACNE (aperçu, validation
 4. Demande : « Je mets ces modifications en ligne ? » et attends un oui clair.
 5. `git add -A`, `git commit -m "<description en français>"`, `git pull --rebase`,
    `git push` (sur `main`, jamais de branche).
-6. Annonce que le site public sera à jour dans 1 à 2 minutes. Si possible,
+6. Annonce que le site public sera à jour dans quelques instants. Si possible,
    vérifie ensuite la page en ligne et confirme.
 
 En cas d'erreur de connexion à GitHub, explique simplement le problème et

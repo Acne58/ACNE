@@ -1,64 +1,141 @@
-# Mise en ligne sur GitHub Pages (à faire une seule fois)
+# Mise en ligne sur l'hébergement OVH (à faire une seule fois)
 
-Le site est publié par GitHub Pages directement depuis la branche `main` :
-pas de serveur FTP ni d'étape de construction. Chaque modification poussée sur
-`main` est en ligne 1 à 2 minutes plus tard.
+Le site est hébergé chez **OVH**, sur l'hébergement web de l'association, qui
+est **relié au dépôt GitHub** : à chaque publication sur la branche `main`
+(GitHub Desktop *Push origin*, ou Claude), GitHub prévient OVH, qui récupère
+la nouvelle version. Plus de FTP, rien à envoyer à la main.
 
-L'ordre conseillé : **transférer le dépôt → activer Pages → vérifier → brancher le domaine**.
+L'ordre conseillé :
+**accès OVH → dépôt GitHub → sauvegarde de l'ancien site → dossier vide → relier Git → webhook → vérifier.**
 
-## 1. Donner le dépôt à l'association
+## 1. Récupérer les accès OVH
 
-1. Créer un compte GitHub pour l'association, idéalement une **organisation**
-   (gratuite) : https://github.com/organizations/plan → « Free ».
-   Chaque bénévole qui modifiera le site y est invité avec son propre compte
-   GitHub (on voit ainsi qui a fait quoi, et on peut retirer un accès).
-2. Dans le dépôt actuel : *Settings → General → Danger Zone → Transfer ownership*,
-   choisir l'organisation. GitHub redirige l'ancienne adresse vers la nouvelle.
-3. Sur ton poste, mettre à jour l'adresse du dépôt :
-   `git remote set-url origin git@github.com:<organisation>/ACNE.git`
+Il faut, de la part de l'association :
+- l'accès à l'**espace client OVH** (https://www.ovh.com/manager/) qui contient
+  l'hébergement web et le domaine `acne-cine.com` ;
+- les **identifiants FTP** de l'hébergement (dans l'espace client :
+  *Web Cloud → Hébergements web → l'hébergement → onglet FTP - SSH*), pour la
+  sauvegarde de l'étape 3.
 
-Le dépôt doit rester **public** : GitHub Pages est gratuit pour les dépôts publics.
-Rien de confidentiel n'y est stocké (les originaux des images restent hors du dépôt).
+Le domaine, la zone DNS et l'adresse `contact@acne-cine.com` **ne changent pas**.
 
-## 2. Activer GitHub Pages
+## 2. Le dépôt GitHub
 
-*Settings → Pages* :
-- **Source** : *Deploy from a branch*
-- **Branch** : `main`, dossier `/ (root)` → *Save*
+Deux possibilités :
 
-Après 1 à 2 minutes, le site est visible à
-`https://<organisation>.github.io/ACNE/`. Vérifier en particulier :
-- les pages dont le nom a un accent (Courts métrages, Adhésions) ;
-- la galerie (ouverture des photos en grand) ;
-- le PDF du programme sur l'accueil.
+- **Garder le dépôt actuel** `Flip437/ACNE` : rien à faire.
+- **Le mettre sur le compte de l'association** (recommandé, pour qu'elle en
+  soit propriétaire) :
+  1. créer le compte GitHub de l'association (https://github.com/signup) ;
+  2. dans le dépôt actuel : *Settings → General → Danger Zone →
+     Transfer ownership*, saisir le nom du compte de l'association ;
+     accepter le transfert depuis ce compte (e-mail de GitHub).
+     Le transfert garde tout l'historique, et GitHub redirige l'ancienne
+     adresse vers la nouvelle ;
+  3. sur chaque ordinateur qui a déjà le site, mettre à jour l'adresse :
+     `git remote set-url origin git@github.com:<compte-asso>/ACNE.git`
+     (GitHub Desktop suit la redirection tout seul).
 
-Le fichier `.nojekyll` à la racine indique à GitHub de publier les fichiers tels
-quels (sans le moteur Jekyll) : il ne faut pas le supprimer.
+  Mieux vaut **transférer** que créer un nouveau dépôt vide : on garde
+  l'historique et les possibilités d'annulation.
 
-## 3. Brancher le domaine acne-cine.com
+Ensuite, donner l'accès aux personnes qui modifieront le site :
+*Settings → Collaborators → Add people*.
 
-Le domaine et l'adresse `contact@acne-cine.com` restent chez **OVH** : on ne
-change que l'adresse vers laquelle pointe le site.
+**Public ou privé ?** Le dépôt peut rester **public** (rien de confidentiel :
+les originaux des images restent hors du dépôt), c'est le plus simple. S'il
+devient privé, OVH demande en plus une clé de déploiement (voir étape 5).
 
-1. *Settings → Pages → Custom domain* : saisir `acne-cine.com` → *Save*.
-   GitHub ajoute un fichier `CNAME` dans le dépôt (faire un `git pull` ensuite).
-2. Dans l'espace client OVH, *Domaines → acne-cine.com → Zone DNS* :
-   - remplacer les enregistrements **A** de `acne-cine.com` par ces quatre :
-     `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
-   - remplacer les enregistrements **AAAA** de `acne-cine.com` (s'il y en a) par :
-     `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`
-   - `www` : un enregistrement **CNAME** vers `<organisation>.github.io.`
-   - **ne pas toucher** aux enregistrements **MX**, SPF/TXT et autres liés aux e-mails.
-3. Attendre la propagation (de quelques minutes à 24 h), puis cocher
-   *Enforce HTTPS* dans *Settings → Pages* quand GitHub le propose.
-4. Recommandé : *Settings (du compte ou de l'organisation) → Pages → Verified domains*
-   pour vérifier le domaine, ce qui empêche quelqu'un d'autre de l'utiliser sur GitHub.
+## 3. Sauvegarder l'ancien site
 
-## 4. Après la bascule
+Avant tout changement, copier **tout le contenu actuel** de l'hébergement sur
+un ordinateur, avec FileZilla (https://filezilla-project.org) et les
+identifiants FTP : le dossier `www` en entier. Garder cette copie.
 
-- L'ancien hébergement OVH ne sert plus pour le site. **Avant de le résilier**,
-  vérifier que la boîte `contact@acne-cine.com` n'en dépend pas (sur OVH, les
-  e-mails sont souvent inclus dans l'offre d'hébergement).
-- Les anciennes pages de films (`films/…html`) et les anciens PDF qui n'étaient
-  que sur le serveur OVH ne seront plus accessibles. Ils n'étaient plus liés
-  depuis le site, mais des liens externes ou Google peuvent encore y mener.
+Les anciennes pages de films et les anciens PDF qui n'existent que sur le
+serveur ne seront plus en ligne après la bascule. Si certains méritent d'être
+gardés, les ajouter au dépôt (PDF dans `programmes/`).
+
+## 4. Donner au site un dossier vide
+
+OVH exige que le dossier du site soit **vide** au moment où on le relie à
+GitHub. Plutôt que de vider `www` (l'ancien site), on fait pointer le domaine
+vers un **nouveau dossier** : l'ancien site reste sur le serveur et permet de
+revenir en arrière en une minute.
+
+1. Espace client : *Web Cloud → Hébergements web → l'hébergement → onglet
+   Mes sites* (anciennement *Multisite*).
+2. Sur la ligne `acne-cine.com` : bouton `⋮` → *Modifier* (ou *Configurer mon
+   site*) → **Dossier racine** : `site-acne` → valider.
+   Si le dossier n'existe pas, OVH le crée ; sinon, le créer vide par FTP.
+3. Faire de même pour la ligne `www.acne-cine.com` (même dossier `site-acne`).
+
+Pendant quelques minutes, le site affichera une page vide ou une erreur :
+faire cette étape et les suivantes à la suite, à un moment calme.
+
+## 5. Relier le dossier au dépôt GitHub
+
+1. Toujours dans *Mes sites*, ligne `acne-cine.com` : bouton `⋮` → groupe
+   **Git** → **Configurer** (ou cliquer sur *Non configuré* dans la colonne Git).
+2. Dans le panneau **Configuration git** :
+   - **Dépôt** :
+     - dépôt public : `https://github.com/<compte>/ACNE.git`
+     - dépôt privé : `git@github.com:<compte>/ACNE.git`
+   - **Branche** : `main`
+   - **Dépôt privé seulement** : copier la clé affichée dans *Clé SSH (dépôt
+     privé)*, puis sur GitHub : *Settings → Deploy keys → Add deploy key*,
+     titre « OVH », coller la clé, **ne pas** cocher *Allow write access*,
+     *Add key*.
+3. Cliquer sur **Appliquer la configuration**. Le statut passe de
+   *Configuration en cours…* à **Actif** (quelques minutes) : OVH a copié le
+   site dans `site-acne`.
+
+La liaison vaut pour tous les domaines qui pointent vers `site-acne`
+(`acne-cine.com` et `www.acne-cine.com`).
+
+## 6. Mise à jour automatique (webhook)
+
+1. En bas du panneau **Configuration git** (ou `⋮` → Git → *Éditer*),
+   section *Configurer votre déploiement automatique* : copier l'**URL de
+   webhook**.
+2. Sur GitHub, dans le dépôt : *Settings → Webhooks → Add webhook* :
+   - **Payload URL** : l'URL copiée ;
+   - **Content type** : `application/json` ;
+   - **Secret** : vide ;
+   - **SSL verification** : activée ;
+   - **Which events…** : *Just the push event* ;
+   - **Active** : cochée → *Add webhook*.
+3. Test : ouvrir le webhook (*Edit*) → onglet *Recent Deliveries* → l'envoi
+   `ping` doit avoir une réponse **200** (sinon *Redeliver* après avoir
+   vérifié l'URL).
+
+## 7. Vérifier
+
+- Ouvrir https://acne-cine.com (Ctrl + F5) et vérifier :
+  - le menu, le pied de page, les affiches ;
+  - les pages dont le nom a un accent (Courts métrages, Adhésions) ;
+  - la galerie (ouverture des photos en grand) ;
+  - le PDF du programme sur l'accueil ;
+  - le cadenas HTTPS (sinon : onglet *Mes sites*, activer le certificat SSL
+    pour les deux lignes).
+- Faire une petite modification, la publier, et vérifier qu'elle apparaît en
+  ligne. En cas de doute : `⋮` → Git → **Voir les derniers logs**.
+
+## En cas de problème
+
+- **Le site n'est pas mis à jour après une publication** : `⋮` → Git →
+  *Voir les derniers logs* ; on peut aussi lancer la mise à jour à la main :
+  `⋮` → Git → **Déployer**. Vérifier dans GitHub (*Settings → Webhooks →
+  Recent Deliveries*) que l'envoi a reçu une réponse 200.
+- **Statut Git « Erreur »** : cliquer dessus. Causes habituelles : dossier pas
+  vide, adresse du dépôt ou nom de branche erronés, clé de déploiement absente
+  (dépôt privé).
+- **Revenir à l'ancien site** : *Mes sites* → `⋮` → *Modifier* → dossier
+  racine `www` pour les deux lignes. Le site Git reste dans `site-acne`.
+- **Changer d'adresse de dépôt** (par exemple après un transfert vers le
+  compte de l'association) : l'adresse ne se modifie pas. Il faut `⋮` → Git
+  → *Supprimer*, en cochant *Vider le contenu du répertoire* (le dossier doit
+  redevenir vide), puis refaire l'étape 5. Le plus simple est donc de
+  **transférer le dépôt avant** de relier OVH.
+
+Source : [OVHcloud – Configurer et utiliser Git avec son hébergement web](https://docs.ovhcloud.com/fr/guides/web-cloud/web-hosting/git-integration-webhosting).

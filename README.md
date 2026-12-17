@@ -2,7 +2,7 @@
 
 Site de l'association : https://acne-cine.com
 
-Site statique (HTML, CSS, jQuery) publié par GitHub Pages depuis la branche `main`.
+Site statique (HTML, CSS, jQuery) hébergé chez OVH, mis à jour automatiquement depuis la branche `main` de ce dépôt GitHub.
 
 - **Installer le PC du président** (GitHub Desktop, VS Code, Chrome, PowerToys, Claude) : [docs/installation-pc-president.md](docs/installation-pc-president.md).
 - **Modifier le site à la main** (copier-coller des modèles du dossier `modeles/`) : [docs/modifier-le-site.md](docs/modifier-le-site.md).

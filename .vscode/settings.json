@@ -29,7 +29,6 @@
 		"CLAUDE.md": true,
 		".gitattributes": true,
 		".gitignore": true,
-		".nojekyll": true,
 		"img_originals": true,
 		"**/.sass-cache": true
 	},

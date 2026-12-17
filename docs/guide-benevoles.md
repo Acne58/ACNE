@@ -9,8 +9,8 @@ quand vous êtes d'accord.
 À faire de préférence avec quelqu'un qui l'a déjà fait. Compter 20 minutes.
 
 1. **Compte GitHub** : créez un compte gratuit sur https://github.com, puis
-   demandez à un responsable de l'association de vous inviter dans
-   l'organisation de l'ACNE. Acceptez l'invitation reçue par e-mail.
+   demandez à un responsable de l'association de vous donner accès au
+   dépôt du site. Acceptez l'invitation reçue par e-mail.
 2. **Git pour Windows** : téléchargez et installez https://git-scm.com/download/win
    (laissez toutes les options par défaut).
 3. **Python** : téléchargez et installez https://www.python.org/downloads/ .
@@ -22,7 +22,7 @@ quand vous êtes d'accord.
    - créez un dossier vide, par exemple `Documents\site-acne` ;
    - dans Claude, onglet **Code**, ouvrez ce dossier ;
    - écrivez : *« Récupère le site de l'ACNE depuis
-     https://github.com/<organisation>/ACNE dans ce dossier, installe Pillow et
+     https://github.com/<compte>/ACNE dans ce dossier, installe Pillow et
      configure git avec mon nom et mon e-mail. »*
 6. La première mise en ligne ouvrira une fenêtre de connexion GitHub dans le
    navigateur : connectez-vous avec votre compte GitHub et autorisez l'accès.
@@ -45,7 +45,7 @@ Raccourcis disponibles en tapant `/` : `/nouvelle-seance`,
 `/nouvelle-programmation`, `/photos-galerie`, `/actualite`, `/publier`.
 
 Claude vous montre un **aperçu** avant de publier. Rien n'est mis en ligne sans
-votre accord. Une fois publié, le site est à jour en 1 à 2 minutes.
+votre accord. Une fois publié, le site est à jour en quelques instants.
 
 ## Si quelque chose ne va pas
 
@@ -62,5 +62,5 @@ votre accord. Une fois publié, le site est à jour en 1 à 2 minutes.
 
 Si la mise en ligne échoue avec un message parlant d'authentification ou de
 permission (« denied », « 403 ») :
-- vérifiez que vous avez bien accepté l'invitation dans l'organisation ACNE sur GitHub ;
+- vérifiez que vous avez bien accepté l'invitation au dépôt du site sur GitHub ;
 - demandez à Claude : *« Reconnecte-moi à GitHub »* (il relancera la fenêtre de connexion).

@@ -21,7 +21,6 @@ var MENU = [
 	["Nous contacter", "contact.html"],
 	["Lieux", "nous_situer.html"],
 	["Adhésions", "pour_adhérer.html"],
-	["Informations Pratiques", "nous_situer.html"],
 ];
 
 var RESEAUX = {
